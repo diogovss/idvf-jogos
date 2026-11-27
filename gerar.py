@@ -37,6 +37,7 @@ T = {
     nots_l=["Não pede cadastro, nome, e-mail ou telefone.", "Não usa a internet para funcionar.",
             "Não exibe anúncios e não usa ferramentas de rastreamento ou de análise de uso.",
             "Não acessa câmera, microfone, localização, contatos ou fotos."],
+    rank="Ranking e conquistas (opcional)", rank_p="O jogo pode enviar suas pontuações e conquistas ao Game Center, da Apple, ou ao Google Play Games, do Google, se você usar esses serviços no aparelho. São eles que guardam seu apelido, suas pontuações e suas conquistas, de acordo com as políticas de privacidade da Apple e do Google; a {company} não recebe nem armazena esses dados. Quem não usa esses serviços joga normalmente, sem ranking, e pode apagar os dados nas configurações do Game Center ou no perfil do Play Games.",
     kids="Crianças", kids_p="O jogo pode ser usado por pessoas de qualquer idade e não coleta dados de crianças nem de adultos.",
     changes="Mudanças nesta política",
     changes_p="Se uma versão futura passar a tratar algum dado, esta página será atualizada antes da publicação dessa versão.",
@@ -52,6 +53,7 @@ T = {
     nots_l=["It does not ask for sign-up, name, e-mail or phone number.", "It does not need the internet to work.",
             "It shows no ads and uses no tracking or analytics tools.",
             "It does not access the camera, microphone, location, contacts or photos."],
+    rank="Leaderboards and achievements (optional)", rank_p="The game can send your scores and achievements to Apple's Game Center or to Google Play Games, if you use those services on your device. They store your nickname, scores and achievements under Apple's and Google's privacy policies; {company} does not receive or store this data. If you do not use those services, the game works normally without leaderboards, and you can delete the data in the Game Center settings or in your Play Games profile.",
     kids="Children", kids_p="The game can be used by people of any age and collects no data from children or adults.",
     changes="Changes to this policy",
     changes_p="If a future version starts handling any data, this page will be updated before that version is released.",
@@ -67,6 +69,7 @@ T = {
     nots_l=["No pide registro, nombre, correo ni teléfono.", "No necesita internet para funcionar.",
             "No muestra anuncios ni usa herramientas de rastreo o de análisis de uso.",
             "No accede a la cámara, el micrófono, la ubicación, los contactos ni las fotos."],
+    rank="Clasificación y logros (opcional)", rank_p="El juego puede enviar tus puntuaciones y logros a Game Center, de Apple, o a Google Play Games, de Google, si usas esos servicios en tu dispositivo. Son ellos quienes guardan tu apodo, tus puntuaciones y tus logros, según las políticas de privacidad de Apple y de Google; {company} no recibe ni almacena esos datos. Quien no usa esos servicios juega con normalidad, sin clasificación, y puede borrar los datos en los ajustes de Game Center o en el perfil de Play Games.",
     kids="Niños", kids_p="El juego puede ser usado por personas de cualquier edad y no recopila datos de niños ni de adultos.",
     changes="Cambios en esta política",
     changes_p="Si una versión futura empieza a tratar algún dato, esta página se actualizará antes de publicar esa versión.",
@@ -118,6 +121,7 @@ def main():
                             f"<h2>{t['summary']}</h2><p>{t['summary_p'].format(game=name, company=COMPANY)}</p>"
                             f"<h2>{t['device']}</h2><p>{t['device_p'].format(saved=g['saved'][lang])}</p>"
                             f"<h2>{t['nots']}</h2><ul>{items}</ul>"
+                            f"<h2>{t['rank']}</h2><p>{t['rank_p'].format(company=COMPANY)}</p>"
                             f"<h2>{t['kids']}</h2><p>{t['kids_p']}</p>"
                             f"<h2>{t['changes']}</h2><p>{t['changes_p']}</p>"
                             f"<h2>{t['contact']}</h2><p>{COMPANY} — {mail()}</p>"
