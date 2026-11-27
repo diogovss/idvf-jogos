@@ -5,7 +5,7 @@ import os
 
 EMAIL = "idvftecnologia@gmail.com"
 COMPANY = "IDVF Tecnologia LTDA"
-UPDATED = {"pt": "26 de novembro de 2026", "en": "November 26, 2026", "es": "26 de noviembre de 2026"}
+UPDATED = {"pt": "27 de novembro de 2026", "en": "November 27, 2026", "es": "27 de noviembre de 2026"}
 GAMES = {
     "bandeja-de-gude": {"pt": "Bandeja de Gude", "en": "Marble Tray", "es": "Bandeja de Canicas",
         "saved": {"pt": "o seu recorde, a preferência de som e se a explicação \"Como jogar\" já foi vista",
@@ -15,9 +15,13 @@ GAMES = {
                   "en": "Swipe to tilt the tray. Make a straight line of three or more marbles of the same color to clear them. The \"How to play\" button in the top left corner shows all the rules.",
                   "es": "Desliza el dedo para inclinar la bandeja. Forma una línea recta de tres o más canicas del mismo color para que desaparezcan. El botón \"Cómo jugar\", arriba a la izquierda, muestra todas las reglas."}},
     "quinze": {"pt": "Quinze", "en": "Fifteen: Sliding Tiles", "es": "Quince: Piezas Deslizantes",
-        "saved": {"pt": "os seus recordes e a preferência de som",
-                  "en": "your records and your sound preference",
-                  "es": "tus récords y la preferencia de sonido"},
+        "saved": {"pt": "os seus recordes, a preferência de som e a foto que você escolher para montar como quebra-cabeça",
+                  "en": "your records, your sound preference and the photo you choose to turn into a puzzle",
+                  "es": "tus récords, la preferencia de sonido y la foto que elijas para convertirla en rompecabezas"},
+        # o Quinze abre uma foto escolhida pelo jogador, então a frase padrão sobre fotos não vale
+        "access": {"pt": "Não acessa câmera, microfone, localização nem contatos. Só abre a foto que você mesmo escolhe no seletor do aparelho; ela é usada apenas dentro do jogo e nunca é enviada a lugar nenhum.",
+                   "en": "It does not access the camera, microphone, location or contacts. It only opens the photo you pick yourself in the device's picker; it is used only inside the game and is never sent anywhere.",
+                   "es": "No accede a la cámara, el micrófono, la ubicación ni los contactos. Solo abre la foto que tú eliges en el selector del dispositivo; se usa únicamente dentro del juego y nunca se envía a ningún lugar."},
         "howto": {"pt": "Arraste uma peça que esteja na mesma linha ou coluna do espaço vazio. Se ela passar da metade da casa, encaixa; se você soltar antes, ela volta.",
                   "en": "Drag a tile that is in the same row or column as the empty space. Past the half-way point it snaps into place; let go earlier and it slides back.",
                   "es": "Arrastra una pieza que esté en la misma fila o columna del espacio vacío. Si pasa de la mitad de la casilla, encaja; si la sueltas antes, vuelve."}},
@@ -108,7 +112,8 @@ def main():
                 name = g[lang]
                 nav = " · ".join(f'<a href="{FILES[kind][l]}">{LANG_NAMES[l]}</a>' for l in ("pt", "en", "es"))
                 if kind == "privacy":
-                    items = "".join(f"<li>{x}</li>" for x in t["nots_l"])
+                    nots = t["nots_l"][:-1] + [g["access"][lang]] if "access" in g else t["nots_l"]
+                    items = "".join(f"<li>{x}</li>" for x in nots)
                     body = (f"<h1>{name} — {t['privacy']}</h1><p>{t['updated']}: {UPDATED[lang]}.</p>"
                             f"<h2>{t['summary']}</h2><p>{t['summary_p'].format(game=name, company=COMPANY)}</p>"
                             f"<h2>{t['device']}</h2><p>{t['device_p'].format(saved=g['saved'][lang])}</p>"
