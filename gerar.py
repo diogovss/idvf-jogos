@@ -26,6 +26,17 @@ GAMES = {
                   "en": "Drag a tile that is in the same row or column as the empty space. Past the half-way point it snaps into place; let go earlier and it slides back.",
                   "es": "Arrastra una pieza que esté en la misma fila o columna del espacio vacío. Si pasa de la mitad de la casilla, encaja; si la sueltas antes, vuelve."}},
 }
+GAMES["centrum-maze"] = {"pt": "Centrum Maze", "en": "Centrum Maze", "es": "Centrum Maze",
+    "saved": {"pt": "os seus recordes de tempo e a preferência de som",
+              "en": "your best times and your sound preference",
+              "es": "tus récords de tiempo y la preferencia de sonido"},
+    # o jogo lê o sensor de movimento para inclinar o labirinto, então a frase padrão ganha esse aviso
+    "access": {"pt": "Não acessa câmera, microfone, localização, contatos ou fotos. Usa apenas o sensor de movimento do aparelho para saber a inclinação e rolar as bolinhas; essa leitura fica só no jogo e não é guardada nem enviada.",
+               "en": "It does not access the camera, microphone, location, contacts or photos. It only uses the device's motion sensor to read the tilt and roll the balls; that reading stays inside the game and is neither stored nor sent.",
+               "es": "No accede a la cámara, el micrófono, la ubicación, los contactos ni las fotos. Solo usa el sensor de movimiento del dispositivo para conocer la inclinación y hacer rodar las bolitas; esa lectura se queda en el juego y no se guarda ni se envía."},
+    "howto": {"pt": "Escolha um labirinto e incline o celular para rolar as bolinhas pelas aberturas até o copo do centro. Você ganha quando todas estiverem dentro do copo ao mesmo tempo. A posição em que você segura o aparelho ao começar (ou ao sair da pausa) vale como nível.",
+              "en": "Choose a maze and tilt your phone to roll the balls through the openings into the cup at the center. You win when all of them are inside the cup at the same time. The way you hold the device when the game starts (or when you resume from pause) counts as level.",
+              "es": "Elige un laberinto e inclina el móvil para hacer rodar las bolitas por las aberturas hasta la copa del centro. Ganas cuando todas estén dentro de la copa al mismo tiempo. La posición en que sostienes el dispositivo al empezar (o al salir de la pausa) cuenta como nivel."}}
 FILES = {"privacy": {"pt": "privacidade.html", "en": "privacy.html", "es": "privacidad.html"},
          "support": {"pt": "suporte.html", "en": "support.html", "es": "soporte.html"}}
 T = {
