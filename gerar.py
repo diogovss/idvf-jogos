@@ -1,23 +1,25 @@
 #!/usr/bin/env python3
-"""Gera as páginas públicas (privacidade e suporte) dos jogos, em pt, en e es.
+"""Gera as páginas públicas (privacidade e suporte) dos jogos, em nove idiomas
+(pt, en e es aqui; ja, zh, ru, de, fr e it em idiomas.py).
 Uso: python3 gerar.py   — depois, git add/commit/push publica no GitHub Pages."""
 import os
+import idiomas
 
 EMAIL = "idvftecnologia@gmail.com"
 COMPANY = "IDVF Tecnologia LTDA"
-UPDATED = {"pt": "27 de novembro de 2026", "en": "November 27, 2026", "es": "27 de noviembre de 2026"}
+UPDATED = {"pt": "5 de dezembro de 2026", "en": "December 5, 2026", "es": "5 de diciembre de 2026"}
 GAMES = {
     "bandeja-de-gude": {"pt": "Bandeja de Gude", "en": "Marble Tray", "es": "Bandeja de Canicas",
-        "saved": {"pt": "o seu recorde, a preferência de som e se a explicação \"Como jogar\" já foi vista",
-                  "en": "your record, your sound preference and whether the \"How to play\" guide has been seen",
-                  "es": "tu récord, la preferencia de sonido y si ya se mostró la guía \"Cómo jugar\""},
+        "saved": {"pt": "o seu recorde, o progresso nas fases, a preferência de som e se a explicação \"Como jogar\" já foi vista",
+                  "en": "your record, your level progress, your sound preference and whether the \"How to play\" guide has been seen",
+                  "es": "tu récord, el progreso en los niveles, la preferencia de sonido y si ya se mostró la guía \"Cómo jugar\""},
         "howto": {"pt": "Deslize o dedo para inclinar a bandeja. Forme uma linha reta de três ou mais bolinhas da mesma cor para que elas sumam. O botão \"Como jogar\", no canto superior esquerdo, mostra todas as regras.",
                   "en": "Swipe to tilt the tray. Make a straight line of three or more marbles of the same color to clear them. The \"How to play\" button in the top left corner shows all the rules.",
                   "es": "Desliza el dedo para inclinar la bandeja. Forma una línea recta de tres o más canicas del mismo color para que desaparezcan. El botón \"Cómo jugar\", arriba a la izquierda, muestra todas las reglas."}},
     "quinze": {"pt": "Quinze", "en": "Fifteen: Sliding Tiles", "es": "Quince: Piezas Deslizantes",
-        "saved": {"pt": "os seus recordes, a preferência de som e a foto que você escolher para montar como quebra-cabeça",
-                  "en": "your records, your sound preference and the photo you choose to turn into a puzzle",
-                  "es": "tus récords, la preferencia de sonido y la foto que elijas para convertirla en rompecabezas"},
+        "saved": {"pt": "os seus recordes, o progresso nas fases, a preferência de som e a foto que você escolher para montar como quebra-cabeça",
+                  "en": "your records, your level progress, your sound preference and the photo you choose to turn into a puzzle",
+                  "es": "tus récords, el progreso en los niveles, la preferencia de sonido y la foto que elijas para convertirla en rompecabezas"},
         # o Quinze abre uma foto escolhida pelo jogador, então a frase padrão sobre fotos não vale
         "access": {"pt": "Não acessa câmera, microfone, localização nem contatos. Só abre a foto que você mesmo escolhe no seletor do aparelho; ela é usada apenas dentro do jogo e nunca é enviada a lugar nenhum.",
                    "en": "It does not access the camera, microphone, location or contacts. It only opens the photo you pick yourself in the device's picker; it is used only inside the game and is never sent anywhere.",
@@ -27,16 +29,16 @@ GAMES = {
                   "es": "Arrastra una pieza que esté en la misma fila o columna del espacio vacío. Si pasa de la mitad de la casilla, encaja; si la sueltas antes, vuelve."}},
 }
 GAMES["centrum-maze"] = {"pt": "Centrum Maze", "en": "Centrum Maze", "es": "Centrum Maze",
-    "saved": {"pt": "os seus recordes de tempo e a preferência de som",
-              "en": "your best times and your sound preference",
-              "es": "tus récords de tiempo y la preferencia de sonido"},
+    "saved": {"pt": "os seus recordes de tempo, o progresso nas fases, a preferência de som e o ajuste de nível",
+              "en": "your best times, your level progress, your sound preference and the level setting",
+              "es": "tus récords de tiempo, el progreso en los niveles, la preferencia de sonido y el ajuste de nivel"},
     # o jogo lê o sensor de movimento para inclinar o labirinto, então a frase padrão ganha esse aviso
     "access": {"pt": "Não acessa câmera, microfone, localização, contatos ou fotos. Usa apenas o sensor de movimento do aparelho para saber a inclinação e rolar as bolinhas; essa leitura fica só no jogo e não é guardada nem enviada.",
                "en": "It does not access the camera, microphone, location, contacts or photos. It only uses the device's motion sensor to read the tilt and roll the balls; that reading stays inside the game and is neither stored nor sent.",
                "es": "No accede a la cámara, el micrófono, la ubicación, los contactos ni las fotos. Solo usa el sensor de movimiento del dispositivo para conocer la inclinación y hacer rodar las bolitas; esa lectura se queda en el juego y no se guarda ni se envía."},
-    "howto": {"pt": "Escolha um labirinto e incline o celular para rolar as bolinhas pelas aberturas até o copo do centro. Você ganha quando todas estiverem dentro do copo ao mesmo tempo. A posição em que você segura o aparelho ao começar (ou ao sair da pausa) vale como nível.",
-              "en": "Choose a maze and tilt your phone to roll the balls through the openings into the cup at the center. You win when all of them are inside the cup at the same time. The way you hold the device when the game starts (or when you resume from pause) counts as level.",
-              "es": "Elige un laberinto e inclina el móvil para hacer rodar las bolitas por las aberturas hasta la copa del centro. Ganas cuando todas estén dentro de la copa al mismo tiempo. La posición en que sostienes el dispositivo al empezar (o al salir de la pausa) cuenta como nivel."}}
+    "howto": {"pt": "Escolha um labirinto e incline o celular para rolar as bolinhas pelas aberturas até o copo do centro. Você ganha quando todas estiverem dentro do copo ao mesmo tempo. Nos ajustes, você pode usar como nível a posição em que está segurando o aparelho.",
+              "en": "Choose a maze and tilt your phone to roll the balls through the openings into the cup at the center. You win when all of them are inside the cup at the same time. In settings, you can use the way you are holding the device as level.",
+              "es": "Elige un laberinto e inclina el móvil para hacer rodar las bolitas por las aberturas hasta la copa del centro. Ganas cuando todas estén dentro de la copa al mismo tiempo. En ajustes, puedes usar como nivel la posición en que sostienes el dispositivo."}}
 FILES = {"privacy": {"pt": "privacidade.html", "en": "privacy.html", "es": "privacidad.html"},
          "support": {"pt": "suporte.html", "en": "support.html", "es": "soporte.html"}}
 T = {
@@ -91,6 +93,21 @@ T = {
 }
 LANG_NAMES = {"pt": "Português", "en": "English", "es": "Español"}
 HTML_LANG = {"pt": "pt-BR", "en": "en", "es": "es"}
+
+# junta os seis idiomas de idiomas.py; as páginas deles se chamam privacy-<idioma>.html e support-<idioma>.html
+LANGS = ["pt", "en", "es"] + list(idiomas.LANG_NAMES)
+LANG_NAMES.update(idiomas.LANG_NAMES)
+HTML_LANG.update(idiomas.HTML_LANG)
+UPDATED.update(idiomas.UPDATED)
+T.update(idiomas.T)
+for _lang in idiomas.LANG_NAMES:
+    FILES["privacy"][_lang] = f"privacy-{_lang}.html"
+    FILES["support"][_lang] = f"support-{_lang}.html"
+    for _slug, _g in idiomas.GAMES.items():
+        GAMES[_slug][_lang] = _g["name"][_lang]
+        for _field in ("saved", "access", "howto"):
+            if _field in _g:
+                GAMES[_slug][_field][_lang] = _g[_field][_lang]
 CSS = """body{font-family:system-ui,-apple-system,sans-serif;max-width:42rem;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#222;background:#fff}
 h1{font-size:1.6rem}h2{font-size:1.15rem;margin-top:2rem}nav{font-size:.9rem;margin-bottom:1.5rem}a{color:#8a4b12}
 @media (prefers-color-scheme:dark){body{color:#eee;background:#16181b}a{color:#e0a060}}"""
@@ -121,10 +138,10 @@ def main():
     for slug, g in GAMES.items():
         os.makedirs(slug, exist_ok=True)
         for kind in ("privacy", "support"):
-            for lang in ("pt", "en", "es"):
+            for lang in LANGS:
                 t = T[lang]
                 name = g[lang]
-                nav = " · ".join(f'<a href="{FILES[kind][l]}">{LANG_NAMES[l]}</a>' for l in ("pt", "en", "es"))
+                nav = " · ".join(f'<a href="{FILES[kind][l]}">{LANG_NAMES[l]}</a>' for l in LANGS)
                 if kind == "privacy":
                     nots = t["nots_l"][:-1] + [g["access"][lang]] if "access" in g else t["nots_l"]
                     items = "".join(f"<li>{x}</li>" for x in nots)
