@@ -100,6 +100,20 @@ LANG_NAMES.update(idiomas.LANG_NAMES)
 HTML_LANG.update(idiomas.HTML_LANG)
 UPDATED.update(idiomas.UPDATED)
 T.update(idiomas.T)
+# os idiomas de tools/traducoes/<código>.json
+import importlib.util
+_spec = importlib.util.spec_from_file_location("idiomas_lojas", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools", "idiomas.py"))
+_lojas = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_lojas)   # tools/idiomas.py (tem o mesmo nome do módulo daqui)
+traducoes = _lojas.traducoes
+RTL = {"ar"}
+MORE = traducoes()
+for _lang, _tr in MORE.items():
+    LANGS.append(_lang)
+    LANG_NAMES[_lang] = _tr["lang_name"]
+    HTML_LANG[_lang] = {"zht": "zh-Hant"}.get(_lang, _lang)
+    UPDATED[_lang] = _tr["site"]["updated"]
+    T[_lang] = _tr["site"]["T"]
 for _lang in idiomas.LANG_NAMES:
     FILES["privacy"][_lang] = f"privacy-{_lang}.html"
     FILES["support"][_lang] = f"support-{_lang}.html"
@@ -108,6 +122,13 @@ for _lang in idiomas.LANG_NAMES:
         for _field in ("saved", "access", "howto"):
             if _field in _g:
                 GAMES[_slug][_field][_lang] = _g[_field][_lang]
+for _lang, _tr in MORE.items():
+    FILES["privacy"][_lang] = f"privacy-{_lang}.html"
+    FILES["support"][_lang] = f"support-{_lang}.html"
+    for _slug, _g in _tr["site"]["games"].items():
+        GAMES[_slug][_lang] = _tr["store"][_slug]["title"]
+        for _field, _text in _g.items():
+            GAMES[_slug][_field][_lang] = _text
 CSS = """body{font-family:system-ui,-apple-system,sans-serif;max-width:42rem;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#222;background:#fff}
 h1{font-size:1.6rem}h2{font-size:1.15rem;margin-top:2rem}nav{font-size:.9rem;margin-bottom:1.5rem}a{color:#8a4b12}
 @media (prefers-color-scheme:dark){body{color:#eee;background:#16181b}a{color:#e0a060}}"""
@@ -115,7 +136,7 @@ h1{font-size:1.6rem}h2{font-size:1.15rem;margin-top:2rem}nav{font-size:.9rem;mar
 
 def page(lang, title, body, langs_nav):
     return f"""<!doctype html>
-<html lang="{HTML_LANG[lang]}">
+<html lang="{HTML_LANG[lang]}"{' dir="rtl"' if lang in RTL else ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
