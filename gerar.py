@@ -2,6 +2,7 @@
 """Gera as páginas públicas (privacidade e suporte) dos jogos, em nove idiomas
 (pt, en e es aqui; ja, zh, ru, de, fr e it em idiomas.py).
 Uso: python3 gerar.py   — depois, git add/commit/push publica no GitHub Pages."""
+import json
 import os
 import idiomas
 
@@ -151,6 +152,17 @@ def page(lang, title, body, langs_nav):
 """
 
 
+def politica(lang):
+    """Os trechos sobre anúncios e compras (site/politica/<idioma>.json; validar.py confere)."""
+    return json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "politica", lang + ".json")))
+
+
+def linked(text):
+    """Transforma o endereço da política do Google num link."""
+    url = "https://policies.google.com/privacy"
+    return text.replace(url, f'<a href="{url}">{url}</a>')
+
+
 def mail(): return f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
 
 
@@ -164,14 +176,18 @@ def main():
                 name = g[lang]
                 nav = " · ".join(f'<a href="{FILES[kind][l]}">{LANG_NAMES[l]}</a>' for l in LANGS)
                 if kind == "privacy":
-                    nots = t["nots_l"][:-1] + [g["access"][lang]] if "access" in g else t["nots_l"]
+                    p = politica(lang)
+                    # a frase antiga "não exibe anúncios" dá lugar à de que a empresa não tem servidores
+                    nots = t["nots_l"][:2] + [p["no_servers"].format(company=COMPANY), g["access"][lang] if "access" in g else t["nots_l"][3]]
                     items = "".join(f"<li>{x}</li>" for x in nots)
                     body = (f"<h1>{name} — {t['privacy']}</h1><p>{t['updated']}: {UPDATED[lang]}.</p>"
-                            f"<h2>{t['summary']}</h2><p>{t['summary_p'].format(game=name, company=COMPANY)}</p>"
+                            f"<h2>{t['summary']}</h2><p>{p['summary_p'].format(game=name, company=COMPANY)}</p>"
                             f"<h2>{t['device']}</h2><p>{t['device_p'].format(saved=g['saved'][lang])}</p>"
                             f"<h2>{t['nots']}</h2><ul>{items}</ul>"
+                            f"<h2>{p['ads']}</h2><p>{linked(p['ads_p'].format(company=COMPANY))}</p>"
+                            f"<h2>{p['purchases']}</h2><p>{p['purchases_p'].format(company=COMPANY)}</p>"
                             f"<h2>{t['rank']}</h2><p>{t['rank_p'].format(company=COMPANY)}</p>"
-                            f"<h2>{t['kids']}</h2><p>{t['kids_p']}</p>"
+                            f"<h2>{t['kids']}</h2><p>{p['kids_p'].format(company=COMPANY)}</p>"
                             f"<h2>{t['changes']}</h2><p>{t['changes_p']}</p>"
                             f"<h2>{t['contact']}</h2><p>{COMPANY} — {mail()}</p>"
                             f"<h2>{t['also']}</h2><p><a href=\"{FILES['support'][lang]}\">{t['support']}</a></p>")

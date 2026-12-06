@@ -1,0 +1,9 @@
+{
+ "summary_p": "Trò chơi {game} của {company} không yêu cầu đăng ký và chỉ lưu tiến trình của bạn trên thiết bị của bạn. Trò chơi miễn phí và hiển thị quảng cáo do Google AdMob cung cấp; Google AdMob có thể xử lý một số dữ liệu của thiết bị như mô tả bên dưới.",
+ "no_servers": "{company} không có máy chủ nào cho trò chơi này: không nhận, không lưu trữ và không bán bất kỳ dữ liệu nào về bạn.",
+ "ads": "Quảng cáo",
+ "ads_p": "Trò chơi hiển thị quảng cáo do Google AdMob cung cấp. Để lựa chọn, phân phối và đo lường quảng cáo, Google có thể thu thập và xử lý mã nhận dạng quảng cáo của thiết bị, địa chỉ IP (cho biết vị trí gần đúng), thông tin về thiết bị và ứng dụng, cũng như cách bạn tương tác với quảng cáo, theo chính sách quyền riêng tư của Google (https://policies.google.com/privacy). Ở những nơi pháp luật yêu cầu, chẳng hạn như Khu vực Kinh tế Châu Âu và Vương quốc Anh, trò chơi sẽ xin sự đồng ý của bạn trước, và bạn có thể thay đổi lựa chọn bất cứ lúc nào trong cửa hàng của trò chơi, tại mục “Quyền riêng tư quảng cáo”. Trên iPhone, trò chơi xin quyền trước khi cho phép theo dõi; nếu bạn từ chối, quảng cáo vẫn xuất hiện nhưng không được cá nhân hóa. Khi không có kết nối internet, không có dữ liệu nào được gửi đi và trò chơi chỉ hiển thị các thông báo của riêng mình về những trò chơi khác của {company}.",
+ "purchases": "Giao dịch mua",
+ "purchases_p": "Các giao dịch mua tùy chọn (xóa quảng cáo và gói xu) do App Store của Apple hoặc Google Play xử lý. {company} không nhận được thông tin thẻ hay thông tin thanh toán của bạn; trò chơi chỉ biết rằng giao dịch mua đã hoàn tất. Xu của bạn chỉ được lưu trên thiết bị của bạn và sẽ mất nếu trò chơi bị gỡ cài đặt; việc xóa quảng cáo có thể được khôi phục trong cửa hàng.",
+ "kids_p": "Trò chơi không hướng đến trẻ em dưới 13 tuổi. Bản thân {company} không thu thập dữ liệu của bất kỳ ai; dữ liệu dùng cho quảng cáo do Google xử lý như mô tả ở trên."
+}

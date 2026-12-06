@@ -1,0 +1,9 @@
+{
+ "summary_p": "El juego {game}, de {company}, no pide registro y guarda tu progreso solo en tu dispositivo. Es gratuito y muestra anuncios proporcionados por Google AdMob, que puede tratar algunos datos del dispositivo, como se describe a continuación.",
+ "no_servers": "{company} no tiene servidores para este juego: no recibe, no almacena y no vende ningún dato sobre ti.",
+ "ads": "Anuncios",
+ "ads_p": "El juego muestra anuncios proporcionados por Google AdMob. Para elegir, entregar y medir los anuncios, Google puede recopilar y tratar el identificador de publicidad del dispositivo, la dirección IP (que indica una ubicación aproximada), información del dispositivo y de la aplicación, y la forma en que interactúas con los anuncios, de acuerdo con la política de privacidad de Google (https://policies.google.com/privacy). Donde la ley lo exige, como en el Espacio Económico Europeo y en el Reino Unido, el juego pide antes tu consentimiento, y puedes cambiar tu elección en cualquier momento en la tienda del juego, en «Privacidad de anuncios». En iPhone, el juego pide permiso antes de permitir el rastreo; si lo rechazas, los anuncios siguen apareciendo, pero no son personalizados. Sin conexión a internet no se envía ningún dato y el juego solo muestra sus propios avisos sobre otros juegos de {company}.",
+ "purchases": "Compras",
+ "purchases_p": "Las compras opcionales (eliminación de anuncios y paquetes de monedas) son procesadas por el App Store de Apple o por Google Play. {company} no recibe los datos de tu tarjeta ni del pago; el juego solo sabe que la compra se completó. Tus monedas se guardan solo en tu dispositivo y se pierden si se desinstala el juego; la eliminación de anuncios se puede restaurar en la tienda.",
+ "kids_p": "El juego no está dirigido a niños menores de 13 años. {company} en sí no recopila datos de nadie; los datos utilizados para los anuncios son tratados por Google, como se describe más arriba."
+}

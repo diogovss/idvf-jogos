@@ -1,0 +1,9 @@
+{
+ "summary_p": "{company} tarafından geliştirilen {game} oyunu kayıt olmanızı istemez ve ilerlemenizi yalnızca cihazınızda saklar. Oyun ücretsizdir ve Google AdMob tarafından sağlanan reklamlar gösterir; Google AdMob, aşağıda açıklandığı şekilde bazı cihaz verilerini işleyebilir.",
+ "no_servers": "{company} şirketinin bu oyun için sunucusu yoktur: sizinle ilgili hiçbir veriyi almaz, saklamaz ve satmaz.",
+ "ads": "Reklamlar",
+ "ads_p": "Oyun, Google AdMob tarafından sağlanan reklamlar gösterir. Google, reklamları seçmek, sunmak ve ölçmek için cihazın reklam kimliğini, IP adresini (yaklaşık bir konumu gösterir), cihaz ve uygulama bilgilerini ve reklamlarla nasıl etkileşim kurduğunuzu, Google'ın gizlilik politikası (https://policies.google.com/privacy) kapsamında toplayabilir ve işleyebilir. Avrupa Ekonomik Alanı ve Birleşik Krallık gibi, yasanın gerektirdiği yerlerde oyun önce onayınızı ister; seçiminizi oyunun mağazasındaki “Reklam gizliliği” bölümünden istediğiniz zaman değiştirebilirsiniz. iPhone'da oyun, takibe izin vermeden önce sizden izin ister; reddederseniz reklamlar yine görünür, ancak kişiselleştirilmez. İnternet bağlantısı olmadığında hiçbir veri gönderilmez ve oyun yalnızca {company} şirketinin diğer oyunlarıyla ilgili kendi duyurularını gösterir.",
+ "purchases": "Satın alımlar",
+ "purchases_p": "İsteğe bağlı satın alımlar (reklamların kaldırılması ve jeton paketleri) Apple'ın App Store'u veya Google Play tarafından işlenir. {company}, kart veya ödeme bilgilerinizi almaz; oyun yalnızca satın alımın tamamlandığını öğrenir. Jetonlarınız yalnızca cihazınızda saklanır ve oyun kaldırılırsa kaybolur; reklamların kaldırılması mağazadan geri yüklenebilir.",
+ "kids_p": "Oyun 13 yaşın altındaki çocuklara yönelik değildir. {company} kendisi hiç kimseden veri toplamaz; reklamlar için kullanılan veriler, yukarıda açıklandığı şekilde Google tarafından işlenir."
+}

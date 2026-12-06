@@ -1,0 +1,9 @@
+{
+ "summary_p": "Spelet {game}, från {company}, kräver ingen registrering och sparar dina framsteg enbart på din enhet. Det är gratis och visar annonser som tillhandahålls av Google AdMob, som kan behandla vissa enhetsuppgifter enligt beskrivningen nedan.",
+ "no_servers": "{company} har inga servrar för det här spelet: företaget tar inte emot, lagrar inte och säljer inte några uppgifter om dig.",
+ "ads": "Annonser",
+ "ads_p": "Spelet visar annonser som tillhandahålls av Google AdMob. För att välja, leverera och mäta annonser kan Google samla in och behandla enhetens annons-ID, IP-adressen (som anger en ungefärlig plats), information om enheten och appen samt hur du interagerar med annonserna, i enlighet med Googles integritetspolicy (https://policies.google.com/privacy). Där lagen kräver det, till exempel inom Europeiska ekonomiska samarbetsområdet och i Förenade kungariket, ber spelet först om ditt samtycke, och du kan när som helst ändra ditt val i spelets butik, under ”Annonsintegritet”. På iPhone ber spelet om tillåtelse innan spårning tillåts; om du nekar visas annonser fortfarande, men de är inte personligt anpassade. Utan internetanslutning skickas inga uppgifter och spelet visar bara sina egna meddelanden om andra spel från {company}.",
+ "purchases": "Köp",
+ "purchases_p": "Valfria köp (borttagning av annonser och myntpaket) hanteras av Apples App Store eller av Google Play. {company} får inte dina kort- eller betalningsuppgifter; spelet får bara veta att köpet har genomförts. Dina mynt sparas enbart på din enhet och går förlorade om spelet avinstalleras; borttagningen av annonser kan återställas i butiken.",
+ "kids_p": "Spelet riktar sig inte till barn under 13 år. {company} samlar självt inte in uppgifter från någon; de uppgifter som används för annonser hanteras av Google enligt beskrivningen ovan."
+}

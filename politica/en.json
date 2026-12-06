@@ -1,0 +1,9 @@
+{
+ "summary_p": "The game {game}, by {company}, asks for no sign-up and keeps your progress only on your device. It is free and shows ads supplied by Google AdMob, which may process some device data as described below.",
+ "no_servers": "{company} has no servers for this game: it does not receive, store or sell any data about you.",
+ "ads": "Ads",
+ "ads_p": "The game shows ads supplied by Google AdMob. To choose, deliver and measure ads, Google may collect and process the device's advertising identifier, the IP address (which indicates an approximate location), device and app information, and how you interact with the ads, under Google's privacy policy (https://policies.google.com/privacy). Where the law requires it, such as in the European Economic Area and the United Kingdom, the game asks for your consent first, and you can change your choice at any time in the game's shop, under \"Ad privacy\". On iPhone, the game asks for permission before allowing tracking; if you decline, ads still appear but are not personalized. Without an internet connection no data is sent and the game only shows its own notices about other games by {company}.",
+ "purchases": "Purchases",
+ "purchases_p": "Optional purchases (removing ads and coin packs) are processed by Apple's App Store or by Google Play. {company} does not receive your card or payment details; the game only learns that the purchase was completed. Your coins are kept only on your device and are lost if the game is uninstalled; the ad removal can be restored in the shop.",
+ "kids_p": "The game is not directed at children under 13. {company} itself collects no data from anyone; the data used for ads is handled by Google as described above."
+}

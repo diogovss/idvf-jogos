@@ -1,0 +1,9 @@
+{
+ "summary_p": "Gra {game} firmy {company} nie wymaga rejestracji i przechowuje Twoje postępy wyłącznie na Twoim urządzeniu. Jest bezpłatna i wyświetla reklamy dostarczane przez Google AdMob, który może przetwarzać niektóre dane urządzenia, jak opisano poniżej.",
+ "no_servers": "Firma {company} nie ma serwerów dla tej gry: nie otrzymuje, nie przechowuje ani nie sprzedaje żadnych danych o Tobie.",
+ "ads": "Reklamy",
+ "ads_p": "Gra wyświetla reklamy dostarczane przez Google AdMob. Aby wybierać, wyświetlać i mierzyć reklamy, Google może zbierać i przetwarzać identyfikator reklamowy urządzenia, adres IP (który wskazuje przybliżoną lokalizację), informacje o urządzeniu i aplikacji oraz sposób, w jaki korzystasz z reklam, zgodnie z polityką prywatności Google (https://policies.google.com/privacy). Tam, gdzie wymaga tego prawo, na przykład w Europejskim Obszarze Gospodarczym i w Zjednoczonym Królestwie, gra najpierw prosi o Twoją zgodę, a swój wybór możesz zmienić w dowolnej chwili w sklepie gry, w sekcji „Prywatność reklam”. Na iPhonie gra prosi o pozwolenie, zanim zezwoli na śledzenie; jeśli odmówisz, reklamy nadal się pojawiają, ale nie są spersonalizowane. Bez połączenia z internetem żadne dane nie są wysyłane, a gra wyświetla tylko własne informacje o innych grach firmy {company}.",
+ "purchases": "Zakupy",
+ "purchases_p": "Opcjonalne zakupy (usunięcie reklam i pakiety monet) są obsługiwane przez App Store firmy Apple lub przez Google Play. Firma {company} nie otrzymuje danych Twojej karty ani danych płatności; gra dowiaduje się jedynie, że zakup został sfinalizowany. Twoje monety są przechowywane wyłącznie na Twoim urządzeniu i przepadają, jeśli gra zostanie odinstalowana; usunięcie reklam można przywrócić w sklepie.",
+ "kids_p": "Gra nie jest skierowana do dzieci poniżej 13 lat. Sama firma {company} nie zbiera danych od nikogo; dane wykorzystywane na potrzeby reklam są przetwarzane przez Google, jak opisano powyżej."
+}
