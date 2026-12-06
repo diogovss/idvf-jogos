@@ -130,6 +130,14 @@ for _lang, _tr in MORE.items():
         GAMES[_slug][_lang] = _tr["store"][_slug]["title"]
         for _field, _text in _g.items():
             GAMES[_slug][_field][_lang] = _text
+# Resta Um 3D: nome, o que guarda e como se joga vêm de tools/resta_um/<idioma>.json, nos 21 idiomas
+import json as _json
+GAMES["resta-um"] = {"saved": {}, "howto": {}}
+for _lang in LANGS:
+    _r = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools", "resta_um", _lang + ".json")))
+    GAMES["resta-um"][_lang] = _r["store"]["title"]
+    GAMES["resta-um"]["saved"][_lang] = _r["site"]["saved"]
+    GAMES["resta-um"]["howto"][_lang] = _r["site"]["howto"]
 CSS = """body{font-family:system-ui,-apple-system,sans-serif;max-width:42rem;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#222;background:#fff}
 h1{font-size:1.6rem}h2{font-size:1.15rem;margin-top:2rem}nav{font-size:.9rem;margin-bottom:1.5rem}a{color:#8a4b12}
 @media (prefers-color-scheme:dark){body{color:#eee;background:#16181b}a{color:#e0a060}}"""
