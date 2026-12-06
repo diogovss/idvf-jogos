@@ -185,6 +185,7 @@ def main():
                             f"<h2>{t['device']}</h2><p>{t['device_p'].format(saved=g['saved'][lang])}</p>"
                             f"<h2>{t['nots']}</h2><ul>{items}</ul>"
                             f"<h2>{p['ads']}</h2><p>{linked(p['ads_p'].format(company=COMPANY))}</p>"
+                            f"<h2>{p['analytics']}</h2><p>{p['analytics_p'].format(company=COMPANY)}</p>"
                             f"<h2>{p['purchases']}</h2><p>{p['purchases_p'].format(company=COMPANY)}</p>"
                             f"<h2>{t['rank']}</h2><p>{t['rank_p'].format(company=COMPANY)}</p>"
                             f"<h2>{t['kids']}</h2><p>{p['kids_p'].format(company=COMPANY)}</p>"
